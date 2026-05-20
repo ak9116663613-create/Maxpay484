@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #6C5DD3;
+  --color-brand-secondary: #FF758F;
+  --color-brand-accent: #3FDF90;
+  --color-brand-bg: #E8EEF4;
+  --color-brand-card: #FFFFFF;
+  
+  --font-sans: "Nunito", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-slate-800 antialiased selection:bg-brand-primary selection:text-white;
+    font-family: var(--font-sans);
+  }
+}
+
+.glass-card {
+  @apply bg-brand-card rounded-[24px] border-none text-slate-700 transition-all;
+  box-shadow: 
+    12px 12px 24px #A8BCD4,
+    -12px -12px 24px #FFFFFF,
+    inset 4px 4px 10px rgba(255, 255, 255, 0.8),
+    inset -4px -4px 10px rgba(168, 188, 212, 0.15);
+}
+
+.btn-primary {
+  background: var(--color-brand-primary);
+  @apply text-white font-bold rounded-full transition-all duration-200 border-none;
+  box-shadow: 
+    6px 6px 12px rgba(108, 93, 211, 0.4),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.4),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:active {
+  box-shadow: 
+    2px 2px 4px rgba(108, 93, 211, 0.4),
+    inset 4px 4px 8px rgba(0, 0, 0, 0.2),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.4);
+  @apply scale-95;
+}
+
+.neon-text {
+  @apply text-brand-primary drop-shadow-[0_0_10px_rgba(108,93,211,0.4)];
+}
+
+.text-gradient {
+  @apply text-brand-primary drop-shadow-[0_0_10px_rgba(108,93,211,0.4)];
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.markdown-body {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+.markdown-body p {
+  margin-bottom: 0.5em;
+}
+.markdown-body p:last-child {
+  margin-bottom: 0;
+}
+.markdown-body strong {
+  font-weight: 800;
+}
+.markdown-body ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin-bottom: 0.5em;
+}
+.markdown-body ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin-bottom: 0.5em;
+}
+.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+  font-weight: 800;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+

@@ -1,0 +1,11 @@
+{
+  "projectId": "max-pay-f7ced",
+  "appId": "1:827259097727:web:10aa9fe37119595c6e254a",
+  "apiKey": "AIzaSyB-_dTNpj_MYoSSXfgN6HdCpOeH_tMI-ac",
+  "authDomain": "max-pay-f7ced.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "max-pay-f7ced.firebasestorage.app",
+  "messagingSenderId": "827259097727",
+  "measurementId": "",
+  "databaseURL": "https://max-pay-f7ced-default-rtdb.firebaseio.com"
+}

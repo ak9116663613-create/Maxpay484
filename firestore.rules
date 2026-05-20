@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isAdmin() { return isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+    
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    function isValidChat(data) {
+        return data.userId is string && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$') &&
+               data.status in ['ai', 'admin'] &&
+               data.lastMessageTimestamp is timestamp;
+    }
+    
+    function isValidMessage(data) {
+        return (!('chatId' in data) || (data.chatId is string && data.chatId.size() <= 128)) &&
+               data.role in ['user', 'assistant', 'admin'] &&
+               data.text is string && data.text.size() <= 10000 &&
+               data.timestamp is timestamp &&
+               (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1048576));
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /chats/{chatId} {
+      allow read: if isSignedIn() && (chatId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (chatId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() && (chatId == request.auth.uid || isAdmin()) && isValidChat(incoming());
+      allow delete: if isAdmin();
+      
+      match /messages/{messageId} {
+        allow read: if isSignedIn() && (chatId == request.auth.uid || isAdmin());
+        allow create: if isSignedIn() && (chatId == request.auth.uid || isAdmin()) && isValidMessage(incoming());
+      }
+    }
+  }
+}
